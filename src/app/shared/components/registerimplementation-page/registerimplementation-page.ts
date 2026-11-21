@@ -5,12 +5,15 @@ import { DbService } from '../../services/db-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Implementation } from '../../models/implementation';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { KatexPipe } from '../../../katex-pipe';
 
 @Component({
   selector: 'app-registerimplementation-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, KatexPipe],
   templateUrl: './registerimplementation-page.html',
   styleUrl: './registerimplementation-page.css',
+  standalone: true,
 })
 
 export class RegisterimplementationPage {
@@ -19,6 +22,7 @@ export class RegisterimplementationPage {
     dbService = inject(DbService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
+    private sanitizer = inject(DomSanitizer);
 
     beingEdited = this.route.snapshot.paramMap.has('id');
     editedId = Number(this.route.snapshot.paramMap.get('id'))
@@ -48,6 +52,15 @@ export class RegisterimplementationPage {
         }
       )
   
+    renderKatex(text: string | null | undefined): SafeHtml {
+      if (!text) return '';
+      
+      const pipe = new KatexPipe();
+      const html = pipe.transform(text);
+      
+      return this.sanitizer.bypassSecurityTrustHtml(html);
+    }
+
     addImplementation() {
       const newId = this.implementationsService.getLastId() + 1;
       const newImplementation: Implementation = {

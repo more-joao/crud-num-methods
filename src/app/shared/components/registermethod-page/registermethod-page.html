@@ -47,7 +47,7 @@
             <h3>Rendered Preview</h3>
         </div>
         <div class="d-flex flex-column shrink flex-wrap p-5">
-            <h4>Method Title</h4>
+            <h4>{{ formNumMethod.get('title')?.value || 'Method Title'}}</h4>
             @if (descriptionInput != '') {
                 <p>{{  descriptionInput  }}</p>
             } @else {
@@ -56,16 +56,16 @@
 
             <h5>Convergence Criteria</h5>
             @if (convergenceCriteriaInput != '') {
-                <p>{{  convergenceCriteriaInput  }}</p>
+                <div [innerHTML]="renderKatex(convergenceCriteriaInput)"></div>
             } @else {
-                <p>[Description] Lorem ipsum, dolor sit amet consectetur adipisicing elit. Soluta consequuntur nam officia enim iure, eum molestias magnam magni voluptas dolorum, asperiores alias eaque laudantium itaque eveniet culpa pariatur accusantium perspiciatis?</p>
+                <p>[Convergence Criteria] Lorem ipsum, dolor sit amet consectetur adipisicing elit. Soluta consequuntur nam officia enim iure, eum molestias magnam magni voluptas dolorum, asperiores alias eaque laudantium itaque eveniet culpa pariatur accusantium perspiciatis?</p>
             }
 
             <h5>Steps</h5>
             @if (stepsInput != '') {
-                <p>{{  stepsInput  }}</p>
+                <div [innerHTML]="renderKatex(stepsInput)"></div>
             } @else {
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Soluta consequuntur nam officia enim iure, eum molestias magnam magni voluptas dolorum, asperiores alias eaque laudantium itaque eveniet culpa pariatur accusantium perspiciatis?</p>
+                <p>[Steps] Lorem ipsum, dolor sit amet consectetur adipisicing elit. Soluta consequuntur nam officia enim iure, eum molestias magnam magni voluptas dolorum, asperiores alias eaque laudantium itaque eveniet culpa pariatur accusantium perspiciatis?</p>
             }
         </div>
     </div>

@@ -5,10 +5,12 @@ import { ImplementationsService } from '../../services/implementations-service';
 import { DbService } from '../../services/db-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NumMethodModel } from '../../models/num-method-model';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { KatexPipe } from '../../../katex-pipe';
 
 @Component({
   selector: 'app-registermethod-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, KatexPipe],
   templateUrl: './registermethod-page.html',
   styleUrl: './registermethod-page.css',
 })
@@ -19,6 +21,7 @@ export class RegistermethodPage {
     dbService = inject(DbService);
     private router = inject(Router);
     private route = inject(ActivatedRoute);
+    private sanitizer = inject(DomSanitizer);
 
     beingEdited = this.route.snapshot.paramMap.has('id');
     editedId = Number(this.route.snapshot.paramMap.get('id'))
@@ -50,6 +53,16 @@ export class RegistermethodPage {
           convergCriteria: new FormControl('', Validators.required)
         }
       )
+
+    
+    renderKatex(text: string | null | undefined): SafeHtml {
+      if (!text) return '';
+      
+      const pipe = new KatexPipe();
+      const html = pipe.transform(text);
+      
+      return this.sanitizer.bypassSecurityTrustHtml(html);
+    }
   
     addNumMethod() {
       const newId = this.numMethodsService.getLastId() + 1;
