@@ -61,8 +61,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @if (this.fetchedImplementations().length > 0) {
-                        @for (imp of this.fetchedImplementations(); track imp.id; let i = $index) {
+                    @if (this.fetchedImplementations.length > 0) {
+                        @for (imp of this.fetchedImplementations; track imp.id; let i = $index) {
                             <tr>
                                 <th scope="row">{{ imp.id }}</th>
                                 <td>{{ imp.title }}</td>

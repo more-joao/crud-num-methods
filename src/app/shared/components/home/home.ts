@@ -24,14 +24,18 @@ export class Home {
   showMethods = true;
   
   currentShowMode = 'All';
+  
+  fetchedMethods = signal<NumMethodModel[]>([]);
+  fetchedImplementations: Implementation[] = [];
 
-  fetchedMethods = this.methodsService.numMethods;
-  fetchedImplementations = this.implementationsService.implementations 
+  constructor() {
+    this.fetchedMethods.update(fm => fm = this.methodsService.numMethods());
+    this.fetchedImplementations = this.implementationsService.implementations();
+  }
 
   search() {
-    console.log(this.fetchedMethods().length);
-    console.log(this.searchBar);
-    this.fetchedMethods = signal<NumMethodModel[]>([]);
+    this.fetchedMethods.set(this.methodsService.searchMethods(this.searchBar.toString()));
+    this.fetchedImplementations = this.implementationsService.searchImplementations(this.searchBar.toString()); 
   }
 
   // very lazy...

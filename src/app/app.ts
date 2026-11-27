@@ -4,6 +4,7 @@ import { Header } from './shared/components/header/header';
 import { Footer } from './shared/components/footer/footer';
 import { Home } from './shared/components/home/home';
 
+
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, Header, Footer, Home],

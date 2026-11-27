@@ -16,7 +16,7 @@ export class NumMethodService {
   constructor() {
     this.dbService.numMethods.toArray().then(numMethods => {
       this.numMethodsSignal.set(numMethods);
-    })
+    });
   }
 
   numMethods = this.numMethodsSignal.asReadonly();
@@ -59,6 +59,14 @@ export class NumMethodService {
             methods.filter((m: NumMethodModel) => m.id != id)
           );
         });
+    }
+  }
+
+  searchMethods(content: string) {
+    if (content == '') {
+      return this.numMethods();  
+    } else {
+      return this.numMethods().filter((m: NumMethodModel) => m.title.includes(content));
     }
   }
 }

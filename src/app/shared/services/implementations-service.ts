@@ -13,7 +13,8 @@ export class ImplementationsService {
   constructor() {
     this.dbService.implementations.toArray().then(implementations => {
       this.implementationsSignal.set(implementations);
-    })
+      console.log(this.implementationsSignal());
+    });
   }
 
   implementations = this.implementationsSignal.asReadonly();
@@ -46,5 +47,13 @@ export class ImplementationsService {
         implementations.filter((imp: Implementation) => imp.id != id)
       );
     });
+  }
+
+  searchImplementations(content: string) {
+    if (content == '') {
+      return this.implementations();  
+    } else {
+      return this.implementations().filter((i: Implementation) => i.title.includes(content) || i.progLang.includes(content));
+    }
   }
 }

@@ -38,7 +38,10 @@
             <div class="mb-3">
                 <div>
                     <label for="code" class="form-label">Code</label>
-                    <textarea type="text" class="form-control" id="code" placeholder="code" rows="10" cols="50" formControlName="code"></textarea>
+                    <textarea type="text" class="form-control" id="code" placeholder="code" rows="10" cols="50" formControlName="code", oninput="updateCodeHighlight(this.value)"></textarea>
+                    <pre id="highlighting">
+                        <code id="highlighting-code"></code>
+                    </pre>
                 </div>
             </div>
 
