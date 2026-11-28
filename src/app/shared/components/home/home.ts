@@ -1,4 +1,4 @@
-import { Component, inject, Signal, signal } from '@angular/core';
+import { Component, computed, inject, Signal, signal } from '@angular/core';
 import { DbService } from '../../services/db-service';
 import { ImplementationsService } from '../../services/implementations-service';
 import { NumMethodService } from '../../services/num-method-service';
@@ -19,23 +19,24 @@ export class Home {
   methodsService = inject(NumMethodService);
   implementationsService = inject(ImplementationsService);
 
-  searchBar = '';
   showImplementations = true;
   showMethods = true;
   
   currentShowMode = 'All';
   
-  fetchedMethods = signal<NumMethodModel[]>([]);
-  fetchedImplementations: Implementation[] = [];
+  searchBar = '';
+  searchContent = signal(this.searchBar);
 
-  constructor() {
-    this.fetchedMethods.update(fm => fm = this.methodsService.numMethods());
-    this.fetchedImplementations = this.implementationsService.implementations();
-  }
+  fetchedMethods = computed(() =>
+    this.methodsService.searchMethods(this.searchContent())
+  );
+
+  fetchedImplementations = computed(() =>
+    this.implementationsService.searchImplementations(this.searchContent())
+  );
 
   search() {
-    this.fetchedMethods.set(this.methodsService.searchMethods(this.searchBar.toString()));
-    this.fetchedImplementations = this.implementationsService.searchImplementations(this.searchBar.toString()); 
+    this.searchContent.set(this.searchBar.toString())
   }
 
   // very lazy...

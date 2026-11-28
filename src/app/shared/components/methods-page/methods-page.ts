@@ -1,4 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { NumMethodService } from '../../services/num-method-service';
+import { ActivatedRoute } from '@angular/router';
+import { NumMethodModel } from '../../models/num-method-model';
+import { KatexPipe } from '../../../katex-pipe';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-methods-page',
@@ -6,4 +11,31 @@ import { Component } from '@angular/core';
   templateUrl: './methods-page.html',
   styleUrl: './methods-page.css',
 })
-export class MethodsPage {}
+export class MethodsPage {
+  methodsService = inject(NumMethodService);
+  private route = inject(ActivatedRoute);
+  private sanitizer = inject(DomSanitizer);
+
+  viewedId = Number(this.route.snapshot.paramMap.get('id'));
+
+  beingViewed = signal<NumMethodModel | undefined>(undefined);
+
+  constructor() {
+    // effect definition from angular docs: "Registers an "effect" that will be scheduled & executed whenever the signals that it reads changes."
+    effect(() => {
+      this.methodsService.getNumMethod(this.viewedId).then(i => {
+        if (!i) return;
+          this.beingViewed.set(i);
+        });
+      });
+  }
+  
+  renderKatex(text: string | null | undefined): SafeHtml {
+    if (!text) return '';
+    
+    const pipe = new KatexPipe();
+    const html = pipe.transform(text);
+    
+    return this.sanitizer.bypassSecurityTrustHtml(html);
+  }
+}

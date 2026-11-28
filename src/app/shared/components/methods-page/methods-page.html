@@ -1,1 +1,13 @@
-<p>methods-page works!</p>
+@if (beingViewed(); as method) {
+    <div class="d-flex flex-column shrink flex-wrap p-5">
+        <h4>{{ method.title }}</h4>
+        <p>{{ method.description }}</p>
+
+        <h5>Convergence Criteria</h5>
+        <div [innerHTML]="renderKatex(method.convergCriteria)"></div>
+
+        <h5>Steps</h5>
+        <div [innerHTML]="renderKatex(method.steps)"></div>
+    </div>
+}
+

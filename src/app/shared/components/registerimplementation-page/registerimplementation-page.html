@@ -13,6 +13,7 @@
                 </div>
                 @if (!beingEdited) {
                     <div class="mb-3">
+                        <label for="methodId" class="form-label">Implemented Method</label>
                         <select class="form-select" formControlName="methodId">
                             @for (m of methods; track m) {
                                 <option [ngValue]="m.id">{{ m.title }}</option>
