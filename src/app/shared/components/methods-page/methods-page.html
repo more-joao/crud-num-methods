@@ -1,5 +1,5 @@
 @if (beingViewed(); as method) {
-    <div class="d-flex flex-column shrink flex-wrap p-5">
+    <div class="d-flex flex-column p-5">
         <h4>{{ method.title }}</h4>
         <p>{{ method.description }}</p>
 
@@ -8,6 +8,11 @@
 
         <h5>Steps</h5>
         <div [innerHTML]="renderKatex(method.steps)"></div>
+        <div class="bg-danger p-2 text-white">
+            <h5>Statistics</h5>
+            <p>Existing Implementations: {{ existingImplementations.length }}</p>
+            <p>Total Lines of Code: {{ getTotalLinesOfCode() }}</p>
+        </div> 
     </div>
 }
 
